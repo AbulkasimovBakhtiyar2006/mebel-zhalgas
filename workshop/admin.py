@@ -23,5 +23,8 @@ class ContractorAdmin(admin.ModelAdmin):
 class TransactionAdmin(admin.ModelAdmin):
     list_display = ('date', 'type', 'item', 'quantity', 'employee')
     list_filter = ('type', 'date')
-    # Запрещаем редактировать историю, чтобы нельзя было «подкрутить» остатки
-    readonly_fields = ('date',)
+    # Все поля только для чтения — историю операций нельзя редактировать
+    readonly_fields = ('date', 'type', 'item', 'quantity', 'employee', 'contractor', 'comment')
+
+    def has_add_permission(self, request):
+        return False

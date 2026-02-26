@@ -59,13 +59,19 @@ class Contractor(models.Model):
 
 # 4. Движение товаров (страницы Закупка, Производство, Отгрузка, История)
 class Transaction(models.Model):
+    # Константы типов операций — единый источник истины для всего проекта
+    INBOUND = 'INBOUND'
+    OUTBOUND = 'OUTBOUND'
+    PROD_IN = 'PROD_IN'
+    PROD_OUT = 'PROD_OUT'
+
     TRAN_TYPES = [
-        ('INBOUND', 'Закупка (Приход)'),
-        ('OUTBOUND', 'Продажа (Расход)'),
-        ('PROD_IN', 'Производство (Выпуск готовой мебели)'),
-        ('PROD_OUT', 'Производство (Списание материалов)'),
+        (INBOUND, 'Закупка (Приход)'),
+        (OUTBOUND, 'Продажа (Расход)'),
+        (PROD_IN, 'Производство (Выпуск готовой мебели)'),
+        (PROD_OUT, 'Производство (Списание материалов)'),
     ]
-    
+
     item = models.ForeignKey(Item, on_delete=models.CASCADE, verbose_name="Товар/Материал")
     type = models.CharField("Тип операции", max_length=10, choices=TRAN_TYPES)
     quantity = models.DecimalField("Количество", max_digits=10, decimal_places=2)
